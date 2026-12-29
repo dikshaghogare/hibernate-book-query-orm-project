@@ -129,4 +129,4 @@ Update the following properties according to your local database configuration:
 
 ## 📌 Project Type
 
-Console-Based Java Application | Database Management Project
+Hibernate ORM-Based Database Management Project
