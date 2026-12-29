@@ -114,15 +114,15 @@ Configure your MySQL database credentials and connection details in hibernate.cf
 
 Update the following properties according to your local database configuration:
 
-1.JDBC Driver
+1. JDBC Driver
 
-2.Database URL
+2. Database URL
 
-3.Username
+3. Username
 
-4.Password
+4. Password
 
-Hibernate Dialect
+5. Hibernate Dialect
 ## 👩‍💻 Author
 
 **Diksha Ghogare**
