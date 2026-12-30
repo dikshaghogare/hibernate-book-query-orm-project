@@ -25,9 +25,9 @@ public class Book {
 	private int bookId;
 	@Column(name = "book_name",unique = true)
 	private String bookName;
-	@Column(name = "book_author",nullable = true,length=20)
+	@Column(name = "book_author",length=20)
 	private String bookAuthor;
-	@Column(name = "book_price",scale=3,precision=4)
+	@Column(name = "book_price")
 	private double bookPrice;
 	
 	@PrePersist
@@ -38,5 +38,16 @@ public class Book {
 	
 	public void printBookDetails(List<Book> bookList){
 		bookList.stream().forEach(s->System.out.println(s));
+	}
+	public void printRecordList(List<String> bookNameList){
+		bookNameList.stream().forEach(s->System.out.println("name:"+s));
+	}
+	
+	public void printObjectRecordList(List<Object[]> list) {
+		for(Object[] row:list) {
+			String col1=String.valueOf(row[0]);
+			String col2=String.valueOf(row[1]);
+			System.out.println(col1+"-"+col2);
+		}
 	}
 }

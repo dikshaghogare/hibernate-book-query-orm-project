@@ -15,17 +15,18 @@ public class BookMain {
 		book.setBookPrice(4567);
 		
 		BookDao bookDao=new BookDaoImple();
+		
 //		bookDao.insertBookDetails(book);
 //		bookDao.updateBookDetails(book);
-//		
+		
 //		Book book2=bookDao.showBookById(3);
 //		System.out.println(book2);
-//	
+	
 //		bookDao.deleteBookById(4);
-//		
+		
 //		List<String> authorList=bookDao.getAuthorNames();
 //		System.out.println(authorList);
-//		
+		
 //		Book book3=bookDao.showBookDetailsWhere(6, 700);
 //		System.out.println(book3);
 		
@@ -38,12 +39,10 @@ public class BookMain {
 //		bookList=bookDao.showBookPriceBetween();
 //		bookList=bookDao.showBookDetailsLike();
 		
-		//static methods in Restrictions class 
-		
 //		bookList=bookDao.fetchAllBookDetails();
 //		bookList=bookDao.fetchBookByAuthor("James Clear");
 //		bookList=bookDao.fetchBookPriceAbove(2000);
-//		bookList=bookDao.fetchBookNameLike("Atomic Habits");
+//		bookList=bookDao.fetchBookNameLike("Atomic");
 //		bookList=bookDao.fetchBookByPriceAndAuthor(2000, "James Clear");
 //		bookList=bookDao.fetchBookAuthorIsNull();
 //		bookList=bookDao.fetchBookStartsWith("r");
@@ -59,9 +58,41 @@ public class BookMain {
 //		bookList=bookDao.fetchBookNotAuthorOrPrice("James Clear", 1000);
 //		bookList=bookDao.fetchBookConjunctionNamePrice("Brida", 500);
 //		bookList=bookDao.fetchBookDisjunctionNamePrice("Brida", 4000);
-		bookList=bookDao.fetchBookDetailsAllEqual("Robert T. Kiyosaki",950);
+//		bookList=bookDao.fetchBookDetailsAllEqual("Robert T. Kiyosaki",950);
 		
-		book4.printBookDetails(bookList);
+		
+//		bookList=bookDao.fetchAllBookDetailsPriceOrder();
+//		bookList=bookDao.fetchBookNameOrder("James Clear");
+		
+//		book4.printBookDetails(bookList);
+		
+//		List<String> nameList=null;
+//		nameList=bookDao.fetchBookNameOnly();
+//		book4.printRecordList(nameList);
+		
+		List<Object[]> list=null;
+//		list=bookDao.fetchBookNameAuthor();
+//		list=bookDao.fetchBookNameAuthorByAuthor("James Clear");
+//		book4.printObjectRecordList(list);
+		
+		
+//		double maxPrice=bookDao.fetchBookMaxPrice();
+//		System.out.println(maxPrice);
+		
+//		double minPrice=bookDao.fetchBookMaxPrice();
+//		System.out.println(minPrice);
+		
+//		Long countBooks=bookDao.countBooks();
+//		System.out.println(countBooks);
+		
+//		double avgPrice=bookDao.fetchAveragePrice();
+//		System.out.println(avgPrice);
+		
+//		double sumPrice=bookDao.fetchSumOfPrice();
+//		System.out.println(sumPrice);
+		
+		list=bookDao.fetchBookCountByAuthor();
+		book4.printObjectRecordList(list);
 	}
 
 }

@@ -6,6 +6,8 @@ import com.hibernate.entity.Book;
 
 public interface BookDao {
 
+	// ================= CRUD Operations =================
+	
 	public void insertBookDetails(Book book);
 	
 	public void updateBookDetails(Book book);
@@ -16,6 +18,8 @@ public interface BookDao {
 	
 	public void deleteBookById(int bookId);
 	
+	// ================= HQL Queries =================
+	
 	public List<String> getAuthorNames();
 	
 	public List<Book> showBookPriceByDescending();
@@ -25,6 +29,8 @@ public interface BookDao {
 	public Book showBookDetailsWhere(int bookId,double bookPrice);
 	
 	public List<Book> showBookDetailsLike();
+	
+	// ================= Criteria API =================
 	
 	public List<Book> fetchAllBookDetails();
 	
@@ -65,4 +71,35 @@ public interface BookDao {
 	public List<Book> fetchBookDisjunctionNamePrice(String bookName,double bookPrice);
 	
 	public List<Book> fetchBookDetailsAllEqual(String bookAuthor,double  bookPrice);
+	
+	// ================= Criteria API - ORDER BY =================
+	
+	public List<Book> fetchAllBookDetailsPriceOrder();
+	
+	public List<Book> fetchBookNameOrder(String author);
+	
+	// ================= Criteria API - PROJECTION =================
+	
+	public List<String> fetchBookNameOnly();
+	
+	public List<Object[]> fetchBookNameAuthor();
+	
+	public List<Object[]> fetchBookNameAuthorByAuthor(String author);
+	
+	// ================= Aggregate Functions using Projection =================
+	
+	public double fetchBookMaxPrice();
+	
+	public double fetchBookMinPrice();
+	
+	public Long countBooks();
+	
+	public double fetchAveragePrice();
+	
+	public double fetchSumOfPrice();
+	
+	// ================= GROUP BY using Projection =================
+	
+	public List<Object[]> fetchBookCountByAuthor();
+	
 }
