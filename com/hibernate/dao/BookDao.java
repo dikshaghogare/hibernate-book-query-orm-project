@@ -36,17 +36,17 @@ public interface BookDao {
 	
 	public List<Book> fetchBookByAuthor(String author);
 	
-	public List<Book> fetchBookPriceAbove(double price);
+	public List<Book> fetchBooksWithPriceGreaterThanOrEqual(double price);
 	
-	public List<Book> fetchBookNameLike(String bookName);
+	public List<Book> fetchBooksByNameContaining(String bookName);
 	
 	public List<Book> fetchBookAuthorIsNull();
 	
 	public List<Book> fetchBookByPriceAndAuthor(double price,String author);
 	
-	public List<Book> fetchBookStartsWith(String s);
+	public List<Book> fetchBooksByNameStartsWith(String letter);
 	
-	public List<Book> fetchBookEndsWith(String s);
+	public List<Book> fetchBooksByNameEndsWith(String letter);
 	
 	public List<Book> fetchBookPriceGreaterThan(double price);
 	

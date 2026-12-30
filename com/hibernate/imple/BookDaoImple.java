@@ -85,7 +85,12 @@ public class BookDaoImple implements BookDao {
 
 		Transaction transaction = session.beginTransaction();
 		Book book = session.get(Book.class, bookId);
-		session.delete(book);
+		if (book != null) {
+            session.delete(book);
+            System.out.println("Book deleted successfully.");
+        } else {
+            System.out.println("Book not found.");
+        }
 		transaction.commit();
 
 		session.close();
@@ -192,7 +197,7 @@ public class BookDaoImple implements BookDao {
 	}
 
 	@Override
-	public List<Book> fetchBookPriceAbove(double price) {
+	public List<Book> fetchBooksWithPriceGreaterThanOrEqual(double price) {
 
 		Session session = getSession();
 
@@ -205,7 +210,7 @@ public class BookDaoImple implements BookDao {
 	}
 
 	@Override
-	public List<Book> fetchBookNameLike(String bookName) {
+	public List<Book> fetchBooksByNameContaining(String bookName) {
 
 		Session session = getSession();
 
@@ -246,12 +251,12 @@ public class BookDaoImple implements BookDao {
 	}
 
 	@Override
-	public List<Book> fetchBookStartsWith(String s) {
+	public List<Book> fetchBooksByNameStartsWith(String letter) {
 
 		Session session = getSession();
 
 		Criteria criteria = session.createCriteria(Book.class);
-		Criterion criterion = Restrictions.like("bookName", s + "%");
+		Criterion criterion = Restrictions.like("bookName", letter + "%");
 		criteria.add(criterion);
 
 		List<Book> bookList = criteria.list();
@@ -261,12 +266,12 @@ public class BookDaoImple implements BookDao {
 	}
 
 	@Override
-	public List<Book> fetchBookEndsWith(String s) {
+	public List<Book> fetchBooksByNameEndsWith(String letter) {
 
 		Session session = getSession();
 
 		Criteria criteria = session.createCriteria(Book.class);
-		Criterion criterion = Restrictions.ilike("bookName", "%" + s);
+		Criterion criterion = Restrictions.ilike("bookName", "%" + letter);
 		criteria.add(criterion);
 
 		List<Book> bookList = criteria.list();
@@ -618,6 +623,7 @@ public class BookDaoImple implements BookDao {
 		criteria.setProjection(projection);
 		
 		double avgPrice=(double)criteria.uniqueResult();
+		session.close();
 		return avgPrice;
 	}
 
@@ -632,6 +638,7 @@ public class BookDaoImple implements BookDao {
 		criteria.setProjection(projection);
 		
 		double sumPrice=(double)criteria.uniqueResult();
+		session.close();
 		return sumPrice;
 	}
 
@@ -652,6 +659,7 @@ public class BookDaoImple implements BookDao {
 		criteria.setProjection(projectionList);
 		
 		List<Object[]> list=criteria.list();
+		session.close();
 		return list;
 	}
 
